@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️Date</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:#f12b0b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.phone{
+  
+  background:#f12b0b;
+  border-radius:38px;
+  position:relative;
+  overflow:hidden;
+}
+.heart{
+  position:absolute;
+  color:#ff0000;
+  font-size:24px;
+  animation:float 5s infinite linear;
+  text-shadow:0 0 7px white;
+  z-index:1;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(.7);}
+  100%{transform:translateY(-100px) scale(1.2);}
+}
+.card{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:82%;
+  background:#4b130d;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 12px 25px rgba(0,0,0,.45);
+  color:white;
+  text-align:center;
+  z-index:10;
+}
+
+.screen{
+  display:none;
+}
+
+.screen.active{
+  display:block;
+}
+
+.emoji{
+  font-size:90px;
+  margin-bottom:20px;
+}
+
+h1{
+  font-size:19px;
+  margin-bottom:20px;
+  text-transform:uppercase;
+}
+
+p{
+  font-size:13px;
+  margin-bottom:15px;
+  opacity:.9;
+}
+
+.btns{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+}
+
+button{
+  border:none;
+  background:#ff4a1c;
+  color:white;
+  padding:13px 24px;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 0 #8d1b0b;
+}
+
+button:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #8d1b0b;
+}
+
+#nao{
+  position:relative;
+}
+
+.msg{
+  position:absolute;
+  top:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ff4a1c;
+  padding:10px 18px;
+  border-radius:18px;
+  color:white;
+  font-weight:bold;
+  display:none;
+  z-index:15;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  margin:8px 0 16px;
+  border:none;
+  border-radius:15px;
+  background:#2b0805;
+  color:white;
+  text-align:center;
+}
+
+label{
+  font-size:13px;
+  font-weight:bold;
+  display:block;
+  text-align:left;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.option{
+  background:#2b0805;
+  padding:10px;
+  border-radius:12px;
+  cursor:pointer;
+  border:2px solid transparent;
+  font-size:12px;
+}
+
+.option span{
+  display:block;
+  font-size:25px;
+  margin-bottom:4px;
+}
+
+.option.selected{
+  border-color:#ff4a1c;
+  background:#ff4a1c;
+}
+
+.final{
+  font-size:80px;
+}
+
+.summary{
+  background:#2b0805;
+  padding:12px;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
+}
+
+@media (max-width: 500px){
+  body{
+    background:#f12b0b;
+  }
+
+  .phone{
+    width:100vw;
+    height:100dvh;
+    border:none;
+    border-radius:0;
+    box-shadow:none;
+  }
+
+  .card{
+    width:88%;
+    padding:22px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .emoji{
+    font-size:75px;
+  }
+
+  h1{
+    font-size:17px;
+  }
+
+  button{
+    padding:12px 18px;
+    font-size:14px;
+  }
+}
+
+@media (min-width: 501px){
+  .phone{
+    width:min(390px, 95vw);
+    height:auto;
+    aspect-ratio:390 / 760;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="phone">
+  
+  <div class="msg" id="msg">TEM CERTEZA?</div>
+
+  <div class="heart" style="left:30px;animation-delay:0s">🖤</div>
+  <div class="heart" style="left:90px;animation-delay:1s">🖤</div>
+  <div class="heart" style="left:160px;animation-delay:2s">🖤</div>
+  <div class="heart" style="left:240px;animation-delay:.5s">🖤</div>
+  <div class="heart" style="left:310px;animation-delay:1.7s">🖤</div>
+  <div class="heart" style="left:350px;animation-delay:3s">🖤</div>
+
+  <div class="card">
+
+    <div class="screen active" id="s1">
+      <div class="emoji">🥺</div>
+      <h1>Você aceitaria ir à um date comigo?</h1>
+      <div class="btns">
+        <button onclick="next()">SIM</button>
+        <button id="nao" onclick="foge()">NÃO</button>
+      </div>
+    </div>
+
+    <div class="screen" id="s2">
+      <div class="emoji">😉</div>
+      <h1>Você disse sim?</h1>
+      <p>Estamos oficialmente indo para um date.</p>
+      <button onclick="next()">PRÓXIMO 💙</button>
+    </div>
+
+    <div class="screen" id="s3">
+      <h1>📅 Quando você tá livre?</h1>
+      <label>Escolhe a data</label>
+      <input type="date" id="data">
+      <label>Escolhe o horário</label>
+      <input type="time" id="hora">
+      <button onclick="next()">SELECIONAR A DATA ➜</button>
+    </div>
+
+    <div class="screen" id="s4">
+      <h1>O que tá afim? 😋</h1>
+      <div class="grid">
+        <div class="option" onclick="selectOpt(this,'comida','Hambúrguer')"><span>🍔</span>Hambúrguer</div>
+        <div class="option" onclick="selectOpt(this,'comida','Pizza')"><span>🍕</span>Pizza</div>
+        <div class="option" onclick="selectOpt(this,'comida','Sushi')"><span>🍣</span>Sushi</div>
+        <div class="option" onclick="selectOpt(this,'comida','Açaí')"><span>🍧</span>Açaí</div>
+        <div class="option" onclick="selectOpt(this,'comida','Pastel')"><span>🥟</span>Pastel</div>
+        <div class="option" onclick="selectOpt(this,'comida','Sorvete')"><span>🍦</span>Sorvete</div>
+      </div>
+      <button onclick="next()">BORA! ➜</button>
+    </div>
+
+    <div class="screen" id="s5">
+      <h1>Qual é a vibe? ✨</h1>
+      <div class="grid">
+        <div class="option" onclick="selectOpt(this,'vibe','Cinema')"><span>🎬</span>Cinema</div>
+        <div class="option" onclick="selectOpt(this,'vibe','Shopping')"><span>🛍️</span>Shopping</div>
+        <div class="option" onclick="selectOpt(this,'vibe','Praia')"><span>🏖️</span>Praia</div>
+        <div class="option" onclick="selectOpt(this,'vibe','Passeio')"><span>🚶</span>Passeio</div>
+        <div class="option" onclick="selectOpt(this,'vibe','Casa')"><span>🏠</span>Casa</div>
+        <div class="option" onclick="selectOpt(this,'vibe','Surpresa')"><span>🎁</span>Surpresa</div>
+      </div>
+      <button onclick="finalizar()">ISSO PARECE LEGAL! ➜</button>
+    </div>
+
+    <div class="screen" id="s6">
+      <div class="final">🐧💘</div>
+      <h1>Tô contigo, gatinha.</h1>
+      <p>Fica pronta que nosso date tá marcado!</p>
+      <div class="summary" id="resumo"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let tela = 1;
+let comida = "";
+let vibe = "";
+let frases = ["TEM CERTEZA?", "PENSA BEM...", "POR FAVOR!", "NÃO FAZ ISSO 😭"];
+
+function show(n){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+}
+
+function next(){
+
+  // ESCONDE A MENSAGEM
+  document.getElementById("msg").style.display = "none";
+
+  tela++;
+  show(tela);
+}
+function foge(){
+  const nao = document.getElementById("nao");
+  const msg = document.getElementById("msg");
+
+  msg.innerText = frases[Math.floor(Math.random() * frases.length)];
+  msg.style.display = "block";
+
+  nao.style.position = "absolute";
+  nao.style.left = Math.random() * 220 + "px";
+  nao.style.top = Math.random() * 420 + "px";
+}
+
+function selectOpt(el,tipo,valor){
+  el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+  el.classList.add("selected");
+
+  if(tipo === "comida") comida = valor;
+  if(tipo === "vibe") vibe = valor;
+}
+
+function finalizar(){
+  const data = document.getElementById("data").value || "não escolhida";
+  const hora = document.getElementById("hora").value || "não escolhida";
+
+  document.getElementById("resumo").innerHTML = `
+    📅 Data: ${data}<br>
+    ⏰ Horário: ${hora}<br>
+    🍽️ Comida: ${comida || "não escolhida"}<br>
+    ✨ Vibe: ${vibe || "não escolhida"}
+  `;
+
+  tela++;
+  show(tela);
+}
+</script>
+
+</body>
+</html>
